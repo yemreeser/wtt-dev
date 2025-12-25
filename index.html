@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlirtAssistan - İş Başvuru Formu</title>
+    <style>
+        /* --- GENEL AYARLAR --- */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212; /* Koyu Arka Plan */
+            color: #e0e0e0; /* Açık Gri Yazı Rengi */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* --- FORM KUTUSU --- */
+        .basvuru-container {
+            background-color: #1e1e1e;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #333;
+        }
+
+        /* --- BAŞLIK --- */
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            /* FlirtAssistan markası için şık bir mor-pembe gradyan */
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- ETİKET VE INPUTLAR --- */
+        .form-grup {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #b0b0b0;
+            font-size: 14px;
+        }
+        input[type="text"], 
+        input[type="email"], 
+        input[type="tel"], 
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #2c2c2c;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: #a855f7; /* Odaklanınca mor çizgi */
+        }
+
+        /* --- DOSYA YÜKLEME ALANI --- */
+        .dosya-input-grup {
+            background-color: #2c2c2c;
+            border: 1px dashed #555;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .dosya-aciklama {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+            display: block;
+        }
+        input[type="file"] {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* --- GÖNDER BUTONU --- */
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            margin-top: 10px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* --- TC KİMLİK İÇİN OKLARI GİZLEME (Kromatik) --- */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="basvuru-container">
+        <form action="#" method="POST" enctype="multipart/form-data">
+            <h2>FlirtAssistan Kariyer</h2>
+            
+            <div class="form-grup">
+                <label for="adsoyad">Ad Soyad</label>
+                <input type="text" id="adsoyad" name="adsoyad" placeholder="Adınız ve Soyadınız" required>
+            </div>
+
+            <div class="form-grup">
+                <label for="tc">TC Kimlik Numarası</label>
+                <input type="text" id="tc" name="tc" placeholder="11 haneli TC No" maxlength="11" pattern="\d{11}" required oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
+            </div>
+
+            <div class="form-grup">
+                <label for="tel">Telefon Numarası</label>
+                <input type="tel" id="tel" name="tel" placeholder="05XX XXX XX XX" required>
+            </div>
+
+            <div class="form-grup">
+                <label for="email">E-posta Adresi</label>
+                <input type="email" id="email" name="email" placeholder="ornek@mail.com" required>
+            </div>
+
+            <div class="form-grup">
+                <label for="cv">CV Yükle (PDF veya Word)</label>
+                <div class="dosya-input-grup">
+                    <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                    <span class="dosya-aciklama">Maksimum dosya boyutu: 5MB</span>
+                </div>
+            </div>
+
+            <div class="form-grup">
+                <label for="projeler">Geçmiş Projeler (Zip veya PDF)</label>
+                <div class="dosya-input-grup">
+                    <input type="file" id="projeler" name="projeler" accept=".zip,.rar,.pdf,.pdf">
+                    <span class="dosya-aciklama">Portfolyonuzu içeren dosya.</span>
+                </div>
+            </div>
+
+            <button type="submit" onclick="alert('Başvurunuz başarıyla alındı! (Demo)')">Başvuruyu Gönder</button>
+        </form>
+    </div>
+
+</body>
+</html>
